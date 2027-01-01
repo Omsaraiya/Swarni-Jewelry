@@ -221,41 +221,18 @@
     <div id="checkoutModal" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="closeCheckoutBtn">&times;</span>
-            <h2>Complete Your Order</h2>
+            <h2>Complete Your Enquiry</h2>
 
             <div class="order-summary" style="background: #f1f1f1; padding: 10px; border-radius: 8px;">
                 <p style="margin: 5px 0;"><strong>Total Items:</strong> <span id="checkoutItemCount">0</span></p>
-                <p style="margin: 5px 0; font-size: 18px;"><strong>Amount to Pay:</strong> ₹<span
+                <p style="margin: 5px 0; font-size: 18px;"><strong>Estimated Total:</strong> ₹<span
                         id="checkoutProductPrice">0</span></p>
             </div>
 
             <hr>
 
-            <div class="payment-section">
-                <h3>Step 1: Scan & Pay (0% Fee)</h3>
-
-                <div style="margin: 15px 0; text-align: center;">
-                    <a id="upiDynamicLink" href="#"
-                        style="display: inline-block; background-color: #673AB7; color: white; padding: 15px 20px; border-radius: 8px; font-weight: bold; text-decoration: none; width: 100%; box-sizing: border-box; font-size: 16px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-                        <i class="fas fa-bolt" style="color: #FFD700; margin-right: 5px;"></i> Pay ₹<span
-                            id="upiDisplayAmount">0</span> via UPI App
-                    </a>
-                    <p style="font-size: 13px; color: #666; margin-top: 8px; font-weight: 500;">(For Mobile Users: Tap
-                        to open GPay, PhonePe, etc.)</p>
-                </div>
-
-                <div style="text-align: center; margin: 15px 0;">
-                    <p style="font-size: 14px; color: #888; margin-bottom: 5px;">Or scan this QR code from another
-                        device:</p>
-                    <img src="images/qr-code.png" alt="UPI QR Code" id="qrImage"
-                        style="max-width: 200px; border-radius: 10px; border: 1px solid #ddd; padding: 5px;">
-                </div>
-            </div>
-
-            <hr>
-
             <div class="shipping-section" style="text-align: left;">
-                <h3>Step 2: Delivery Details</h3>
+                <h3>Delivery Details</h3>
 
                 <p
                     style="background-color: #f8f9fa; padding: 10px; border-left: 4px solid #4a3728; font-size: 14px; color: #333; margin-bottom: 15px; border-radius: 4px;">
@@ -296,14 +273,6 @@
                     style="width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;">
 
                 <div
-                    style="background-color: #e8f5e9; padding: 12px; border-radius: 6px; margin: 5px 0 10px 0; font-size: 14px; color: #2e7d32; border: 1px solid #c8e6c9; line-height: 1.5;">
-                    <strong>💳 Important Payment Rules:</strong> Please note that we strictly do not offer Cash on
-                    Delivery (COD). Full advance payment is mandatory to place an order. Once paid, kindly share the
-                    payment screenshot on WhatsApp for confirmation, as your order will only be processed and dispatched
-                    after the payment is successfully received. 🤍
-                </div>
-
-                <div
                     style="background-color: #fff3e0; padding: 12px; border-radius: 6px; margin: 0 0 10px 0; font-size: 13px; color: #e65100; border: 1px solid #ffe0b2; line-height: 1.5;">
                     <strong>🚚 Delivery Update:</strong> Due to high demand, please allow <strong>7 or more working
                         days</strong> for your beautiful jewelry to be delivered. We will share your order updates and
@@ -317,20 +286,9 @@
                 </div>
             </div>
 
-            <div
-                style="margin-bottom: 20px; display: flex; align-items: flex-start; gap: 12px; background-color: #fafafa; padding: 15px; border-radius: 8px; border: 1px solid #ddd;">
-                <input type="checkbox" id="paymentConfirmCheck"
-                    style="margin-top: 3px; width: 20px; height: 20px; cursor: pointer;">
-                <label for="paymentConfirmCheck"
-                    style="font-size: 14px; color: #333; line-height: 1.5; cursor: pointer;">
-                    I confirm that I have <strong>completed the full payment</strong> via UPI and I have the screenshot
-                    ready to share with Svarni.
-                </label>
-            </div>
-
             <button id="sendWhatsAppBtn"
                 style="background-color: #25D366; color: white; padding: 15px; border: none; border-radius: 8px; cursor: pointer; width: 100%; font-size: 16px; font-weight: bold;">Confirm
-                & Send on WhatsApp</button>
+                & Send Enquiry on WhatsApp</button>
         </div>
     </div>
 
@@ -766,15 +724,6 @@
             let finalAmount = document.getElementById('cartTotalAmount').innerText;
             document.getElementById('checkoutProductPrice').innerText = finalAmount;
 
-            let upiId = "sheetalmudgal49@okaxis";
-            let upiName = "Svarni";
-            let upiLink = `upi://pay?pa=${upiId}&pn=${upiName}&am=${finalAmount}&cu=INR`;
-
-            document.getElementById('upiDisplayAmount').innerText = finalAmount;
-            document.getElementById('upiDynamicLink').href = upiLink;
-
-            document.getElementById('paymentConfirmCheck').checked = false;
-
             checkoutModal.style.display = 'flex';
             setTimeout(() => { checkoutModal.classList.add('show'); }, 10);
         };
@@ -785,15 +734,7 @@
             if (event.target == checkoutModal) { closeCheckout(); }
         }
 
-        // --- WHATSAPP & GOOGLE SHEETS BACKEND FORMATTER ---
-        document.getElementById("sendWhatsAppBtn").onclick = async function () {
-
-            const isConfirmed = document.getElementById("paymentConfirmCheck").checked;
-            if (!isConfirmed) {
-                alert("⚠️ Please check the box confirming that you have made the payment before submitting your order.");
-                return;
-            }
-
+        document.getElementById("sendWhatsAppBtn").onclick = function () {
             const btn = document.getElementById("sendWhatsAppBtn");
             const originalBtnText = btn.innerHTML;
 
@@ -828,7 +769,7 @@
                 return;
             }
 
-            btn.innerHTML = 'Processing Order... <i class="fas fa-spinner fa-spin"></i>';
+            btn.innerHTML = 'Preparing enquiry... <i class="fas fa-spinner fa-spin"></i>';
             btn.disabled = true;
 
             const finalItemsTotal = document.getElementById('cartItemsTotal').innerText;
@@ -840,9 +781,7 @@
             if (landmark.trim() !== "") fullAddress += `, Landmark: ${landmark}`;
             fullAddress += `, ${city}, ${state} - ${pincode}`;
 
-            let nameWithInsta = `${name} (${insta})`;
             let formattedPhone = "+91 " + phone;
-            let sheetPhone = "'+91 " + phone;
 
             // GRAB THE SELECTED SHIPPING CARD REGION
             let shippingRadios = document.getElementsByName('shippingRegion');
@@ -853,42 +792,13 @@
                 }
             }
 
-            const orderData = {
-                name: nameWithInsta,
-                phone: sheetPhone,
-                fullAddress: fullAddress,
-                cart: cart,
-                total: finalTotal,
-                region: shippingRegionText
-            };
+            let message = `Hello Svarni! I would like to enquire about an order 🪷\n\n`;
 
-            const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbzG1yMO7UCanYbp14IylHaAgYviSs9vZzsBN8rwccVUuxsWHV4g0At9cU9MTA9CL8o/exec";
-
-            try {
-                let response = await fetch(GOOGLE_SHEET_API, {
-                    method: "POST",
-                    headers: { "Content-Type": "text/plain" },
-                    body: JSON.stringify(orderData)
-                });
-
-                let result = await response.json();
-
-                if (result.error) {
-                    console.error("Backend Error:", result.error);
-                    alert("There was an error saving to the database. Please try again!");
-                    return;
-                }
-
-                let officialOrderNumber = result.orderId;
-
-                let message = `Thank you so much for your order 🪷\n\n\n`;
-                message += `*Order ID:* Order ${officialOrderNumber}\n\n\n`;
-
-                message += `*🛒 Order Details:*\n`;
-                cart.forEach((item, index) => {
-                    let itemTotal = item.price * item.quantity;
-                    message += `${index + 1}. ${item.name} (x${item.quantity}) - ₹${itemTotal}\n\n`;
-                });
+            message += `*🛒 Order Details:*\n`;
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.quantity;
+                message += `${index + 1}. ${item.name} (x${item.quantity}) - ₹${itemTotal}\n\n`;
+            });
 
                 if (isGiftWrap) {
                     message += `🎁 *Premium Gift Wrap:* +₹50\n`;
@@ -904,7 +814,7 @@
                 if (isGiftWrap) {
                     message += `Gift Wrap: ₹${finalGiftCharge}\n`;
                 }
-                message += `*💰 Grand Total Paid:* ₹${finalTotal}\n\n\n`;
+            message += `*💰 Estimated Total:* ₹${finalTotal}\n\n\n`;
 
                 message += `*📍 Delivery Details:*\n\n`;
                 message += `Full Name: ${name}\n\n`;
@@ -912,40 +822,34 @@
                 message += `Mobile Number: ${formattedPhone}\n\n`;
                 message += `Full Address: ${fullAddress}\n\n\n`;
 
-                message += `✅ *Customer Confirmation:* I confirm I have made the payment and here is my screenshot for proof 🤍`;
+            message += `Payment method and availability will be confirmed directly on WhatsApp.`;
 
-                const phoneNumber = "919821921453";
-                const whatsappLink = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            const phoneNumber = "919821921453";
+            const whatsappLink = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+            window.open(whatsappLink, "_blank");
 
-                window.open(whatsappLink, "_blank");
+            cart = [];
+            let giftCheckReset = document.getElementById('giftWrapCheck');
+            if (giftCheckReset) giftCheckReset.checked = false;
+            let giftNoteReset = document.getElementById('giftNoteText');
+            if (giftNoteReset) giftNoteReset.value = "";
 
-                cart = [];
-                let giftCheckReset = document.getElementById('giftWrapCheck');
-                if (giftCheckReset) giftCheckReset.checked = false;
-                let giftNoteReset = document.getElementById('giftNoteText');
-                if (giftNoteReset) giftNoteReset.value = "";
+            saveCartToMemory();
+            updateCartUI();
+            closeCheckout();
 
-                saveCartToMemory();
-                updateCartUI();
-                closeCheckout();
+            document.getElementById("customerName").value = "";
+            document.getElementById("customerPhone").value = "";
+            document.getElementById("customerInsta").value = "";
+            document.getElementById("customerHouse").value = "";
+            document.getElementById("customerArea").value = "";
+            document.getElementById("customerLandmark").value = "";
+            document.getElementById("customerCity").value = "";
+            document.getElementById("customerState").value = "";
+            document.getElementById("customerPincode").value = "";
 
-                document.getElementById("customerName").value = "";
-                document.getElementById("customerPhone").value = "";
-                document.getElementById("customerInsta").value = "";
-                document.getElementById("customerHouse").value = "";
-                document.getElementById("customerArea").value = "";
-                document.getElementById("customerLandmark").value = "";
-                document.getElementById("customerCity").value = "";
-                document.getElementById("customerState").value = "";
-                document.getElementById("customerPincode").value = "";
-
-            } catch (error) {
-                alert("Please make sure you pasted your Google Sheet API link in the code!");
-                console.error(error);
-            } finally {
-                btn.innerHTML = originalBtnText;
-                btn.disabled = false;
-            }
+            btn.innerHTML = originalBtnText;
+            btn.disabled = false;
         }
 
         function filterSelection(c) {

@@ -26,7 +26,7 @@
             <li><a href="#story">Our Story</a></li>
         </ul>
         <div class="icons" style="display: flex; align-items: center; gap: 20px;">
-            <a href="https://instagram.com/svarni__" target="_blank"
+            <a href="https://instagram.com/svarni__" target="_blank" rel="noopener noreferrer"
                 style="color: #4a3728; font-size: 20px; text-decoration: none; transition: 0.3s;"
                 title="Follow us on Instagram">
                 <i class="fab fa-instagram"></i>
@@ -374,7 +374,7 @@
 
         <p style="color: #666; font-size: 14px; margin-bottom: 25px;">
             Contact us: omsaraiya1@gmail.com |
-            <a href="https://instagram.com/svarni__" target="_blank"
+            <a href="https://instagram.com/svarni__" target="_blank" rel="noopener noreferrer"
                 style="color: #4a3728; text-decoration: none; font-weight: 600;">
                 <i class="fab fa-instagram"></i> @svarni__
             </a>
@@ -408,16 +408,50 @@
         let cart = [];
         let deliveryCharge = 0;
 
+        function escapeHtml(value) {
+            return String(value ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
         function loadCartFromMemory() {
-            let savedCart = localStorage.getItem("svarni_cart");
-            if (savedCart) {
-                cart = JSON.parse(savedCart);
-                updateCartUI();
+            try {
+                let savedCart = localStorage.getItem("svarni_cart");
+                if (savedCart) {
+                    let parsedCart = JSON.parse(savedCart);
+                    cart = Array.isArray(parsedCart)
+                        ? parsedCart.filter(item =>
+                            item &&
+                            typeof item.name === "string" &&
+                            Number.isFinite(Number(item.price)) &&
+                            Number.isInteger(Number(item.quantity)) &&
+                            Number(item.quantity) > 0 &&
+                            typeof item.image === "string"
+                        ).map(item => ({
+                            name: item.name,
+                            price: Number(item.price),
+                            image: item.image,
+                            quantity: Number(item.quantity)
+                        }))
+                        : [];
+                    updateCartUI();
+                }
+            } catch (error) {
+                console.warn("Stored cart could not be restored.", error);
+                cart = [];
+                localStorage.removeItem("svarni_cart");
             }
         }
 
         function saveCartToMemory() {
-            localStorage.setItem("svarni_cart", JSON.stringify(cart));
+            try {
+                localStorage.setItem("svarni_cart", JSON.stringify(cart));
+            } catch (error) {
+                console.warn("Cart could not be saved.", error);
+            }
         }
 
         function calculateTotal() {
@@ -482,17 +516,20 @@
                 let grid = document.getElementById('productGrid');
                 grid.innerHTML = '';
 
-                if (response.ok) {
-                    let data = await response.json();
-                    let products = data.items || [];
+                if (!response.ok) {
+                    throw new Error(`Product request failed with status ${response.status}`);
+                }
 
-                    products.forEach(p => {
+                let data = await response.json();
+                let products = Array.isArray(data.items) ? data.items : [];
+
+                products.forEach((p, index) => {
                         let badgeText = p.badge ? p.badge : '';
                         let lowerBadge = badgeText.toLowerCase().trim();
                         let isUnavailable = lowerBadge === 'out of stock' || lowerBadge === 'currently unavailable' || lowerBadge === 'not available' || lowerBadge === 'coming soon';
 
                         let badgeStyle = isUnavailable ? 'style="background-color: #c62828; color: white;"' : '';
-                        let badgeHTML = badgeText ? `<span class="badge" ${badgeStyle}>${badgeText}</span>` : '';
+                        let badgeHTML = badgeText ? `<span class="badge" ${badgeStyle}>${escapeHtml(badgeText)}</span>` : '';
 
                         let imgPath = "images/logo.png";
                         if (p.image) {
@@ -503,28 +540,37 @@
                         }
 
                         let buttonHTML = isUnavailable
-                            ? `<button class="btn-buy" disabled style="background-color: #ccc; color: #666; cursor: not-allowed;">${badgeText}</button>`
-                            : `<button class="btn-buy" onclick="addToCart('${p.title}', ${p.price}, '${imgPath}')">Add to Cart</button>`;
+                            ? `<button class="btn-buy" disabled style="background-color: #ccc; color: #666; cursor: not-allowed;">${escapeHtml(badgeText)}</button>`
+                            : `<button class="btn-buy" data-product-index="${index}">Add to Cart</button>`;
 
                         let card = `
-                        <div class="card filter-item ${p.category}">
+                        <div class="card filter-item ${escapeHtml(p.category)}">
                             <div class="card-image" onclick="openModal(this)" style="cursor: pointer;">
                                 ${badgeHTML}
-                                <img src="${imgPath}" alt="${p.title}">
+                                <img src="${escapeHtml(imgPath)}" alt="${escapeHtml(p.title)}" loading="lazy">
                             </div>
-                            <h3>${p.title}</h3>
-                            <p class="desc">${p.description}</p>
+                            <h3>${escapeHtml(p.title)}</h3>
+                            <p class="desc">${escapeHtml(p.description)}</p>
                             <div class="price-row">
                                 <span class="price">₹${p.price}</span>
                                 ${buttonHTML}
                             </div>
                         </div>`;
                         grid.innerHTML += card;
+                });
+
+                grid.querySelectorAll('[data-product-index]').forEach(button => {
+                    button.addEventListener('click', () => {
+                        let product = products[Number(button.dataset.productIndex)];
+                        if (!product) return;
+                        addToCart(String(product.title), Number(product.price), String(product.image || "images/logo.png"));
                     });
-                }
+                });
                 filterSelection("all");
             } catch (error) {
                 console.error("Error loading products:", error);
+                let grid = document.getElementById('productGrid');
+                grid.innerHTML = '<p class="load-error" style="text-align:center;width:100%;color:#b71c1c;">The collection could not be loaded. Please refresh and try again.</p>';
             }
         }
 

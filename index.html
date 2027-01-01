@@ -25,7 +25,6 @@
         href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@400;500&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 
 <body>
@@ -374,6 +373,7 @@
 
         <p style="font-size: 13px; color: #888; margin-top: 30px;">&copy; 2026 Svarni. Made with <i class="fas fa-heart"
                 style="color: #bcaaa4;"></i> in India.</p>
+        <p style="margin-top: 12px;"><a href="privacy.html" style="color: #bcaaa4;">Privacy Notice</a></p>
     </footer>
 
     <script>
@@ -868,15 +868,6 @@
             }
         }
 
-        if (window.netlifyIdentity) {
-            window.netlifyIdentity.on("init", user => {
-                if (!user) {
-                    window.netlifyIdentity.on("login", () => {
-                        document.location.href = "/admin/";
-                    });
-                }
-            });
-        }
     </script>
 </body>
 

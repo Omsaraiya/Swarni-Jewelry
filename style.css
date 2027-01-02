@@ -399,13 +399,34 @@ footer {
 /* --- Mobile Optimization --- */
 @media (max-width: 768px) {
     .navbar {
-        flex-direction: column;
-        padding: 15px;
-        gap: 15px;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        padding: 10px 16px;
+    }
+
+    .logo-img {
+        height: 58px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+        padding-top: 3px;
+    }
+
+    .nav-links a {
+        font-size: 0.72rem;
+        letter-spacing: 1.4px;
+    }
+
+    .icons {
+        gap: 14px;
     }
     
     body {
-        padding-top: 180px; 
+        padding-top: 116px;
     }
 
     .hero h1 {
@@ -415,11 +436,11 @@ footer {
     .products {
         padding: 60px 20px;
         overflow-x: hidden;
-        scroll-margin-top: 180px; 
+        scroll-margin-top: 116px;
     }
     
     .brand-story {
-        scroll-margin-top: 180px;
+        scroll-margin-top: 116px;
     }
 
     .product-grid {
@@ -477,23 +498,60 @@ footer {
 }
 
 @media (max-width: 480px) {
+    .products {
+        padding: 48px 12px;
+    }
+
     .product-grid {
-        grid-template-columns: 1fr;
-        gap: 22px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 10px;
     }
 
     .card {
-        max-width: 380px;
-        margin: 0 auto;
+        max-width: none;
+        padding: 7px;
+    }
+
+    .card-image {
+        margin-bottom: 12px;
+        aspect-ratio: 4 / 5;
+    }
+
+    .badge {
+        top: 8px;
+        left: 8px;
+        padding: 5px 8px;
+        font-size: 0.58rem;
+    }
+
+    .card h3 {
+        margin: 0 4px 7px;
+        font-size: 0.88rem;
+        line-height: 1.25;
+    }
+
+    .desc {
+        margin: 0 4px 12px;
+        font-size: 0.72rem;
+        line-height: 1.45;
+        -webkit-line-clamp: 2;
     }
 
     .price-row {
-        flex-direction: row;
-        align-items: center;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        padding: 12px 4px 3px;
+    }
+
+    .price {
+        font-size: 0.96rem;
     }
 
     .btn-buy {
-        width: auto;
+        width: 100%;
+        padding: 10px 8px;
+        font-size: 0.68rem;
     }
 }
 

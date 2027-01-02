@@ -371,7 +371,7 @@
             </div>
         </div>
 
-        <p style="font-size: 13px; color: #888; margin-top: 30px;">&copy; 2026 Svarni. Made with <i class="fas fa-heart"
+        <p style="font-size: 13px; color: #888; margin-top: 30px;">&copy; <span id="footerYear">2026</span> Svarni. Made with <i class="fas fa-heart"
                 style="color: #bcaaa4;"></i> in India.</p>
         <p style="margin-top: 12px;"><a href="privacy.html" style="color: #bcaaa4;">Privacy Notice</a></p>
     </footer>
@@ -547,6 +547,7 @@
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("footerYear").textContent = new Date().getFullYear();
             loadDatabase();
             loadCartFromMemory();
         });
@@ -624,10 +625,10 @@
                     html += `
                     <div style="display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee;">
                         <div style="display: flex; align-items: center; gap: 15px;">
-                            <img src="${item.image}" style="width: 50px; height: 50px; object-fit: contain; background: #fafafa; border-radius: 5px;">
+                            <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" style="width: 50px; height: 50px; object-fit: contain; background: #fafafa; border-radius: 5px;">
                             <div>
-                                <p style="margin: 0; font-size: 14px; font-weight: 500;">${item.name}</p>
-                                <p style="margin: 0; font-size: 14px; color: #888;">₹${item.price}</p>
+                                <p style="margin: 0; font-size: 14px; font-weight: 500;">${escapeHtml(item.name)}</p>
+                                <p style="margin: 0; font-size: 14px; color: #888;">₹${Number(item.price)}</p>
                             </div>
                         </div>
                         <div style="display: flex; align-items: center; gap: 8px;">
